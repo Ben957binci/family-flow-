@@ -4,160 +4,611 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6f2">
 <title>Family Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
-body {
-  font-family: -apple-system, sans-serif;
-  background: #f3f5f1;
-  color: #263c32;
-  margin: 0;
-  padding: 20px;
+*{box-sizing:border-box}
+:root{
+--green:#557363;
+--cream:#f7f6f2;
+--text:#293b32;
+--muted:#78877e;
 }
-header { padding: 20px 0; }
-h1 { margin: 0; font-size: 34px; }
-section {
-  background: white;
-  padding: 20px;
-  border-radius: 20px;
-  margin-bottom: 18px;
+body{
+font-family:Montserrat,-apple-system,sans-serif;
+background:var(--cream);
+color:var(--text);
+margin:0;
+padding:16px;
+font-size:14px;
+-webkit-font-smoothing:antialiased;
 }
-input, select, button {
-  font: inherit;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #dce3dc;
-  margin: 5px 0;
+main{max-width:1100px;margin:auto}
+header{padding:30px 4px 20px}
+h1{font-size:38px;font-weight:800;letter-spacing:-2px;margin:0}
+h1 span{color:#829b87;font-weight:500}
+header p{font-size:12px;color:var(--muted)}
+section{
+background:white;
+border:1px solid #eaece7;
+border-radius:24px;
+padding:18px;
+margin-bottom:18px;
+box-shadow:0 5px 24px #263c3208;
 }
-input:not([type="checkbox"]), select {
-  width: 100%;
+h2{
+font-size:19px;
+letter-spacing:-.6px;
+margin:0 0 20px;
+display:flex;
+align-items:center;
+gap:10px;
 }
-button {
-  background: #416b54;
-  color: white;
-  border: none;
-  cursor: pointer;
+h3{font-size:15px;margin:0 0 12px}
+.icon{
+width:22px;
+height:22px;
+fill:none;
+stroke:var(--green);
+stroke-width:1.7;
+stroke-linecap:round;
+stroke-linejoin:round;
 }
-.item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
+input,select,button{
+font-family:inherit;
+border-radius:13px;
+padding:12px;
+margin:5px 0;
 }
-.item span { flex: 1; }
-.done { text-decoration: line-through; opacity: .5; }
+input,select{
+font-size:16px;
+border:1px solid #e2e7e0;
+background:#fafbf9;
+color:var(--text);
+}
+input:not([type=checkbox]),select{width:100%;min-width:0}
+input[type=checkbox]{
+accent-color:var(--green);
+width:17px;
+height:17px;
+flex-shrink:0;
+}
+button{
+background:var(--green);
+color:white;
+border:0;
+font-size:12px;
+font-weight:600;
+cursor:pointer;
+}
+button:active{opacity:.7}
+.secondary{background:#edf0eb;color:var(--green)}
+.full{width:100%}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.person{
+background:#edf2ec;
+padding:12px;
+border-radius:18px;
+min-width:0;
+}
+.binci{background:#f0ece6}
+.shared{
+background:#f5f4ef;
+padding:14px;
+border-radius:18px;
+margin-top:12px;
+}
+.count{font-size:11px;color:var(--muted)}
+.item{
+display:flex;
+align-items:flex-start;
+gap:6px;
+padding:12px 0;
+border-bottom:1px solid #dfe5dd;
+}
+.item:last-child{border:0}
+.content{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.done{text-decoration:line-through;opacity:.45}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+.orange{color:#b96a00}
+.red{color:#c23e3e}
+.remove{
+background:transparent;
+color:#9b7777;
+padding:3px 5px;
+font-size:18px;
+margin:0;
+}
+.week{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+text-align:center;
+}
+.week button{
+background:#edf0eb;
+color:var(--green);
+font-size:20px;
+padding:8px 14px;
+}
+.calendar{display:grid;gap:8px;margin:14px 0}
+.day{
+background:#fafbf9;
+border:1px solid #e6eae3;
+border-radius:16px;
+padding:14px;
+min-width:0;
+}
+.today{background:#e4eee3;border-color:#94ae96}
+.day-title{font-size:13px;font-weight:700}
+.meal button{
+width:100%;
+text-align:left;
+background:#edf3eb;
+color:var(--text);
+line-height:1.5;
+overflow-wrap:anywhere;
+}
+dialog{
+border:0;
+border-radius:26px;
+padding:24px;
+width:90%;
+max-width:420px;
+color:var(--text);
+box-shadow:0 20px 60px #0002;
+}
+dialog::backdrop{background:#263c3266}
+footer{
+text-align:center;
+color:var(--muted);
+font-size:10px;
+letter-spacing:1px;
+padding:20px;
+}
+@media(min-width:900px){
+.calendar{grid-template-columns:repeat(7,minmax(0,1fr))}
+section{padding:24px}
+}
+@media(max-width:380px){
+body{padding:10px}
+section{padding:12px}
+.person{padding:8px}
+}
 </style>
 </head>
 <body>
+<main>
+
 <header>
-<h1>Family Flow 🌿</h1>
-<p>Unser Familienalltag. Einfach organisiert.</p>
+<h1>family.<span>flow</span></h1>
+<p>Unser Alltag. Gemeinsam organisiert.</p>
 </header>
 
 <section>
-<h2>📋 Aufgaben</h2>
-<input id="task" placeholder="Neue Aufgabe">
-<select id="person">
-<option>Ben</option>
-<option>Binky</option>
-<option>Gemeinsam</option>
-</select>
-<button onclick="add('tasks','task','person')">
-Aufgabe hinzufügen
-</button>
-<div id="tasks"></div>
+<h2>
+<svg class="icon" viewBox="0 0 24 24">
+<rect x="4" y="4" width="16" height="17" rx="3"/>
+<path d="M9 4V2h6v2M8 12l3 3 5-6"/>
+</svg>
+Aufgaben
+</h2>
+
+<div class="columns">
+<div class="person">
+<h3>Ben <span class="count" id="countBen"></span></h3>
+<button class="full" onclick="openTask('Ben')">+ Aufgabe</button>
+<div id="tasksBen"></div>
+</div>
+
+<div class="person binci">
+<h3>Binci <span class="count" id="countBinci"></span></h3>
+<button class="full" onclick="openTask('Binci')">+ Aufgabe</button>
+<div id="tasksBinci"></div>
+</div>
+</div>
+
+<div class="shared">
+<h3>Gemeinsam <span class="count" id="countShared"></span></h3>
+<button onclick="openTask('Gemeinsam')">+ Aufgabe</button>
+<div id="tasksShared"></div>
+</div>
 </section>
 
 <section>
-<h2>🛒 Einkaufsliste</h2>
+<h2>
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 9h18l-2 12H5L3 9ZM8 9l4-7 4 7"/>
+<path d="M9 13v4M15 13v4"/>
+</svg>
+Einkaufsliste
+</h2>
 <input id="shopping" placeholder="Was brauchen wir?">
 <select id="priority">
 <option>Normal</option>
 <option>Dringend</option>
 </select>
-<button onclick="add('groceries','shopping','priority')">
-Hinzufügen
-</button>
+<button class="full" onclick="addShopping()">+ Hinzufügen</button>
 <div id="groceries"></div>
 </section>
 
 <section>
-<h2>🍽️ Essensplan</h2>
-<select id="day">
-<option>Montag</option>
-<option>Dienstag</option>
-<option>Mittwoch</option>
-<option>Donnerstag</option>
-<option>Freitag</option>
-<option>Samstag</option>
-<option>Sonntag</option>
-</select>
-<input id="meal" placeholder="Was essen wir?">
-<button onclick="add('meals','meal','day')">
-Essen einplanen
-</button>
-<div id="meals"></div>
+<h2>
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v19M19 3c-4 3-4 7-4 10h4M19 3v19"/>
+</svg>
+Essensplan
+</h2>
+
+<div class="week">
+<button onclick="changeWeek(-1)" aria-label="Vorherige Woche">‹</button>
+<strong id="weekTitle"></strong>
+<button onclick="changeWeek(1)" aria-label="Nächste Woche">›</button>
+</div>
+
+<div id="calendar" class="calendar"></div>
+<button class="secondary full" onclick="resetWeek()">Aktuelle Woche</button>
 </section>
 
+<footer>FAMILY FLOW · UNSER ZUHAUSE</footer>
+</main>
+
+<dialog id="taskDialog">
+<h2>Neue Aufgabe</h2>
+<p id="taskPerson"></p>
+<input id="taskName" placeholder="Was ist zu erledigen?">
+<label for="taskDate">Fälligkeitsdatum (optional)</label>
+<input id="taskDate" type="date">
+<button class="full" onclick="saveTask()">Speichern</button>
+<button class="secondary full" onclick="el('taskDialog').close()">Abbrechen</button>
+</dialog>
+
+<dialog id="mealDialog">
+<h2>Essen planen</h2>
+<p id="mealDateLabel"></p>
+<select id="mealType" onchange="loadMeal()">
+<option>Abendessen</option>
+<option>Mittagessen</option>
+<option>Frühstück</option>
+</select>
+<input id="mealName" placeholder="Was essen wir?">
+<button class="full" onclick="saveMeal()">Speichern</button>
+<button class="secondary full" onclick="deleteMeal()">Eintrag löschen</button>
+<button class="secondary full" onclick="el('mealDialog').close()">Abbrechen</button>
+</dialog>
+
 <script>
-const data = JSON.parse(
-  localStorage.getItem('familyFlow') ||
-  '{"tasks":[],"groceries":[],"meals":[]}'
+const el=id=>document.getElementById(id);
+
+let data;
+try{
+data=JSON.parse(localStorage.getItem('familyFlow'));
+}catch(e){}
+
+if(!data||typeof data!=='object')data={};
+
+for(const key of ['tasks','groceries','meals']){
+if(!Array.isArray(data[key]))data[key]=[];
+}
+
+const days=[
+'Montag','Dienstag','Mittwoch',
+'Donnerstag','Freitag','Samstag','Sonntag'
+];
+
+let person='Ben';
+let selectedDate='';
+let weekOffset=0;
+
+function dateKey(d){
+return d.getFullYear()+'-'+
+String(d.getMonth()+1).padStart(2,'0')+'-'+
+String(d.getDate()).padStart(2,'0');
+}
+
+function monday(offset=0){
+const d=new Date();
+d.setHours(0,0,0,0);
+d.setDate(d.getDate()-(d.getDay()+6)%7+offset*7);
+return d;
+}
+
+function formatDate(d){
+return d.toLocaleDateString('de-DE',{
+day:'2-digit',month:'2-digit'
+});
+}
+
+function displayDate(s){
+return s.split('-').reverse().join('.');
+}
+
+data.tasks.forEach(t=>{
+if(['Binky','Pinky','Pinci','Bincy'].includes(t.extra)){
+t.extra='Binci';
+}
+});
+
+data.meals.forEach(m=>{
+if(!m.date&&days.includes(m.extra)){
+const d=monday();
+d.setDate(d.getDate()+days.indexOf(m.extra));
+m.date=dateKey(d);
+m.type='Abendessen';
+}
+});
+
+function save(){
+localStorage.setItem('familyFlow',JSON.stringify(data));
+render();
+}
+
+function openTask(p){
+person=p;
+el('taskPerson').textContent='Für: '+p;
+el('taskName').value='';
+el('taskDate').value='';
+el('taskDialog').showModal();
+}
+
+function saveTask(){
+const text=el('taskName').value.trim();
+if(!text)return;
+
+data.tasks.push({
+text:text,
+extra:person,
+due:el('taskDate').value,
+done:false
+});
+
+el('taskDialog').close();
+save();
+}
+
+function addShopping(){
+const text=el('shopping').value.trim();
+if(!text)return;
+
+data.groceries.push({
+text:text,
+extra:el('priority').value,
+done:false
+});
+
+el('shopping').value='';
+save();
+}
+
+function makeItem(item,group){
+const row=document.createElement('div');
+row.className='item';
+
+const check=document.createElement('input');
+check.type='checkbox';
+check.checked=!!item.done;
+check.setAttribute('aria-label',item.text+' erledigt');
+
+check.onchange=()=>{
+item.done=check.checked;
+save();
+};
+
+const content=document.createElement('div');
+content.className='content';
+
+const name=document.createElement('div');
+name.textContent=item.text;
+if(item.done)name.className='done';
+content.append(name);
+
+if(item.due){
+const date=document.createElement('div');
+date.className='small';
+date.textContent=displayDate(item.due);
+
+const today=dateKey(new Date());
+
+if(!item.done&&item.due<today){
+date.classList.add('red');
+date.textContent+=' · Überfällig';
+}else if(!item.done&&item.due===today){
+date.classList.add('orange');
+date.textContent+=' · Heute';
+}
+content.append(date);
+}
+
+if(group==='groceries'&&item.extra==='Dringend'){
+const priority=document.createElement('div');
+priority.className='small red';
+priority.textContent='Dringend';
+content.append(priority);
+}
+
+const remove=document.createElement('button');
+remove.className='remove';
+remove.textContent='×';
+remove.setAttribute('aria-label','Eintrag löschen');
+
+remove.onclick=()=>{
+data[group]=data[group].filter(x=>x!==item);
+save();
+};
+
+row.append(check,content,remove);
+return row;
+}
+
+function renderTasks(p,id,countId){
+const items=data.tasks.filter(t=>t.extra===p);
+
+items.sort((a,b)=>
+Number(!!a.done)-Number(!!b.done)||
+(a.due||'9999').localeCompare(b.due||'9999')
 );
 
-function save() {
-  localStorage.setItem('familyFlow',
-    JSON.stringify(data));
-  render();
+const container=el(id);
+container.replaceChildren();
+
+el(countId).textContent=
+'('+items.filter(t=>!t.done).length+')';
+
+if(!items.length){
+const empty=document.createElement('p');
+empty.className='small';
+empty.textContent='Keine Aufgaben';
+container.append(empty);
 }
 
-function add(group, field, extra) {
-  const input = document.getElementById(field);
-  if (!input.value.trim()) return;
-  data[group].push({
-    text: input.value.trim(),
-    extra: document.getElementById(extra).value,
-    done: false
-  });
-  input.value = '';
-  save();
+items.forEach(item=>{
+container.append(makeItem(item,'tasks'));
+});
 }
 
-function render() {
-  Object.keys(data).forEach(group => {
-    const container = document.getElementById(group);
-    container.replaceChildren();
+function renderShopping(){
+const container=el('groceries');
+container.replaceChildren();
 
-    data[group].forEach((item, index) => {
-      const row = document.createElement('div');
-      row.className = 'item';
-
-      const check = document.createElement('input');
-      check.type = 'checkbox';
-      check.checked = item.done;
-      check.onchange = () => {
-        item.done = check.checked;
-        save();
-      };
-
-      const label = document.createElement('span');
-      label.textContent = item.extra + ': ' + item.text;
-      if (item.done) label.className = 'done';
-
-      const remove = document.createElement('button');
-      remove.textContent = '×';
-      remove.onclick = () => {
-        data[group].splice(index, 1);
-        save();
-      };
-
-      row.append(check, label, remove);
-      container.append(row);
-    });
-  });
+[...data.groceries]
+.sort((a,b)=>Number(!!a.done)-Number(!!b.done))
+.forEach(item=>{
+container.append(makeItem(item,'groceries'));
+});
 }
-render();
+
+function changeWeek(n){
+weekOffset+=n;
+renderCalendar();
+}
+
+function resetWeek(){
+weekOffset=0;
+renderCalendar();
+}
+
+function openMeal(date,type='Abendessen'){
+selectedDate=date;
+el('mealDateLabel').textContent=displayDate(date);
+el('mealType').value=type;
+loadMeal();
+el('mealDialog').showModal();
+}
+
+function loadMeal(){
+const meal=data.meals.find(m=>
+m.date===selectedDate&&
+m.type===el('mealType').value
+);
+el('mealName').value=meal?meal.text:'';
+}
+
+function saveMeal(){
+const text=el('mealName').value.trim();
+if(!text)return;
+
+const type=el('mealType').value;
+
+data.meals=data.meals.filter(m=>
+!(m.date===selectedDate&&m.type===type)
+);
+
+data.meals.push({
+date:selectedDate,
+type:type,
+text:text
+});
+
+el('mealDialog').close();
+save();
+}
+
+function deleteMeal(){
+const type=el('mealType').value;
+
+data.meals=data.meals.filter(m=>
+!(m.date===selectedDate&&m.type===type)
+);
+
+el('mealDialog').close();
+save();
+}
+
+function renderCalendar(){
+const start=monday(weekOffset);
+const end=new Date(start);
+end.setDate(end.getDate()+6);
+
+el('weekTitle').textContent=
+formatDate(start)+' – '+formatDate(end)+' '+end.getFullYear();
+
+const calendar=el('calendar');
+calendar.replaceChildren();
+
+for(let i=0;i<7;i++){
+const d=new Date(start);
+d.setDate(d.getDate()+i);
+const key=dateKey(d);
+
+const card=document.createElement('div');
+card.className='day';
+
+if(key===dateKey(new Date())){
+card.classList.add('today');
+}
+
+const heading=document.createElement('div');
+heading.className='day-title';
+heading.textContent=days[i];
+
+const date=document.createElement('div');
+date.className='small';
+date.textContent=formatDate(d);
+
+card.append(heading,date);
+
+for(const type of ['Frühstück','Mittagessen','Abendessen']){
+const meal=data.meals.find(m=>
+m.date===key&&m.type===type
+);
+
+if(!meal&&type!=='Abendessen')continue;
+
+const row=document.createElement('div');
+row.className='meal';
+
+const button=document.createElement('button');
+button.textContent=meal?
+type+': '+meal.text:
+'+ Abendessen';
+
+button.onclick=()=>openMeal(key,type);
+
+row.append(button);
+card.append(row);
+}
+
+const extra=document.createElement('button');
+extra.className='secondary full';
+extra.textContent='+ Weitere Mahlzeit';
+extra.onclick=()=>openMeal(key,'Mittagessen');
+card.append(extra);
+
+calendar.append(card);
+}
+}
+
+function render(){
+renderTasks('Ben','tasksBen','countBen');
+renderTasks('Binci','tasksBinci','countBinci');
+renderTasks('Gemeinsam','tasksShared','countShared');
+renderShopping();
+renderCalendar();
+}
+
+save();
 </script>
 </body>
 </html>
